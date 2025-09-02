@@ -1,4 +1,3 @@
-# 1Sept_coldStorage_Balance_Stock
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +7,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: 'Segoe UI', sans-serif;
@@ -15,6 +18,7 @@
       display: flex;
       flex-direction: row;
       height: 100vh;
+      overflow: hidden;
     }
 
     #menu {
@@ -23,6 +27,7 @@
       padding: 20px;
       border-right: 1px solid #ccc;
       flex-shrink: 0;
+      overflow-y: auto;
     }
 
     #menu h3 {
@@ -52,7 +57,6 @@
       flex: 1;
       padding: 30px;
       overflow-y: auto;
-      min-width: 0;
     }
 
     .box {
@@ -117,12 +121,25 @@
       body {
         flex-direction: column;
         height: auto;
+        overflow: auto;
       }
 
       #menu {
         width: 100%;
         border-right: none;
         border-bottom: 1px solid #ccc;
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .cold-item {
+        flex: 1;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      #content {
+        padding: 20px;
       }
 
       .charts-row {
@@ -233,7 +250,7 @@
       }
     }
 
-    // Pie Chart (KG-wise totals)
+    // KG Pie Chart
     const kgCtx = document.getElementById("kgChart").getContext("2d");
     if (kgChartInstance) kgChartInstance.destroy();
 
@@ -252,18 +269,12 @@
           datalabels: {
             formatter: (value) => value,
             color: '#fff',
-            font: {
-              weight: 'bold',
-              size: 14
-            }
+            font: { weight: 'bold', size: 14 }
           },
           title: {
             display: true,
             text: "Total Boxes by KG Category",
-            font: {
-              size: 22,
-              weight: 'bold'
-            }
+            font: { size: 22, weight: 'bold' }
           },
           legend: {
             position: 'bottom'
@@ -273,7 +284,7 @@
       plugins: [ChartDataLabels]
     });
 
-    // Bar Chart (Hand-wise totals)
+    // Hand-wise Bar Chart
     const handCtx = document.getElementById("handChart").getContext("2d");
     if (handChartInstance) handChartInstance.destroy();
 
@@ -295,27 +306,19 @@
             anchor: 'end',
             align: 'top',
             formatter: Math.round,
-            font: {
-              weight: 'bold',
-              size: 12
-            }
+            font: { weight: 'bold', size: 12 }
           },
           title: {
             display: true,
             text: "Total Boxes by Hand (H)",
-            font: {
-              size: 22,
-              weight: 'bold'
-            }
+            font: { size: 22, weight: 'bold' }
           },
           legend: {
             display: false
           }
         },
         scales: {
-          x: {
-            grid: { display: false }
-          },
+          x: { grid: { display: false } },
           y: {
             beginAtZero: true,
             grid: { display: false },
@@ -327,7 +330,10 @@
     });
   }
 
-  window.onload = () => showData('boraste', document.querySelector('.cold-item'));
+  window.onload = () => {
+    const defaultBtn = document.querySelector('.cold-item.active');
+    showData('boraste', defaultBtn);
+  };
 </script>
 
 </body>
